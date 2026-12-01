@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- This file is copied from config/drupal-module/php/.phpcs.xml.dist in https://github.com/itk-dev/devops_itkdev-docker. -->
+<!-- This file is copied from config/drupal-module-ddev/php/.phpcs.xml.dist in https://github.com/itk-dev/devops_itkdev-docker. -->
 <!-- Feel free to edit the file, but consider making a pull request if you find a general issue with the file. -->
 
 <ruleset name="PHP_CodeSniffer">

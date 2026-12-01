@@ -5,3 +5,8 @@ vendor
 dpl_pretix-*.tar.gz
 checksum.txt
 *.mo
+
+# DDEV stuff
+/web/
+/recipes/
+/.gitattributes
