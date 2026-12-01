@@ -13,5 +13,5 @@ interface EntityCollectionInterface extends Collection
      *
      * @psalm-return array<TKey,T>
      */
-    public function toArray(bool $recursive = true);
+    public function toArray(bool $recursive = true): array;
 }
