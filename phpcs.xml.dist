@@ -1,13 +1,17 @@
 <?xml version="1.0"?>
+<!-- This file is copied from config/drupal-module-ddev/php/.phpcs.xml.dist in https://github.com/itk-dev/devops_itkdev-docker. -->
+<!-- Feel free to edit the file, but consider making a pull request if you find a general issue with the file. -->
 
 <ruleset name="PHP_CodeSniffer">
   <description>The coding standard.</description>
 
-  <file>.</file>
-  <exclude-pattern>css/</exclude-pattern>
-  <exclude-pattern>vendor/</exclude-pattern>
-  <exclude-pattern>vendor_release/</exclude-pattern>
-  <exclude-pattern>src/Pretix/ApiClient/</exclude-pattern>
+  <exclude-pattern>/dpl-web/</exclude-pattern>
+  <exclude-pattern>/drush/</exclude-pattern>
+
+  <exclude-pattern>/css/</exclude-pattern>
+  <exclude-pattern>/vendor/</exclude-pattern>
+  <exclude-pattern>/vendor_release/</exclude-pattern>
+  <exclude-pattern>/src/Pretix/ApiClient/</exclude-pattern>
 
   <!-- Show progress -->
   <arg value="p"/>

@@ -54,17 +54,17 @@ tasks:
   coding-standards:php:apply:
     desc: Apply PHP coding standards
     cmds:
-      - task: php
+      - task: ddev
         vars:
-          TASK_ARGS: vendor/bin/phpcbf
+          TASK_ARGS: phpcbf
 
   coding-standards:php:check:
     desc: Apply and check PHP coding standards
     cmds:
       - task: coding-standards:php:apply
-      - task: php
+      - task: ddev
         vars:
-          TASK_ARGS: vendor/bin/phpcs
+          TASK_ARGS: phpcs
 
   coding-standards:check:
     desc: Apply and check coding standards
@@ -74,8 +74,7 @@ tasks:
 
   code-analysis:
     desc: Analyse code
-    cmds:
-      - ./scripts/code-analysis
+    cmd: ddev phpstan
 
   build:pretix-api-client:
     desc: Build customized version of https://github.com/itk-dev/pretix-api-client-php/
