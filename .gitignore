@@ -10,3 +10,6 @@ checksum.txt
 /web/
 /recipes/
 /.gitattributes
+
+# What is this (https://github.com/amazeeio/drupal-integrations)?!
+drush/drupal_integrations

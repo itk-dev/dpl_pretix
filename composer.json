@@ -5,8 +5,7 @@
     "type": "drupal-module",
     "homepage": "https://www.drupal.org/project/dpl_pretix",
     "require": {
-        "php": "^8.3",
-        "drupal/core-recommended": "^10 || ^11"
+        "danskernesdigitalebibliotek/dpl-cms": "*"
     },
     "require-dev": {
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
@@ -15,13 +14,64 @@
         "mglaman/phpstan-drupal": "^1.2",
         "phpstan/extension-installer": "^1.4"
     },
+    "repositories": [
+        {
+            "name": "drupal",
+            "type": "composer",
+            "url": "https://packages.drupal.org/8"
+        },
+        {
+            "name": "asset",
+            "type": "composer",
+            "url": "https://asset-packagist.org"
+        },
+        {
+            "name": "packages/fbs-client",
+            "type": "path",
+            "url": "dpl-web/cms/packages/fbs-client",
+            "options": {
+                "versions": {
+                    "danskernesdigitalebibliotek/fbs-client": "dev-main"
+                }
+            }
+        },
+        {
+            "name": "packages/cms-api",
+            "type": "path",
+            "url": "dpl-web/cms/packages/cms-api",
+            "options": {
+                "versions": {
+                    "danskernesdigitalebibliotek/cms-api": "dev-main"
+                }
+            }
+        },
+        {
+            "name": "dpl-web/cms",
+            "type": "path",
+            "url": "dpl-web/cms/"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
     "config": {
         "allow-plugins": {
+            "composer/installers": true,
+            "cweagans/composer-patches": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "drupal/core-composer-scaffold": false,
+            "drupal/core-composer-scaffold": true,
+            "drupal/core-vendor-hardening": true,
             "ergebnis/composer-normalize": true,
+            "mnsami/composer-custom-directory-installer": true,
+            "oomphinc/composer-installers-extender": true,
             "phpstan/extension-installer": true,
-            "symfony/runtime": false
+            "symfony/runtime": true,
+            "zaporylie/composer-drupal-optimizations": true
+        },
+        "policy": {
+            "advisories": {
+                "block": false
+            },
+            "cooldown": false
         }
     }
 }

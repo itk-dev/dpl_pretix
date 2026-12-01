@@ -11,9 +11,30 @@ database:
     version: "11.8"
 use_dns_when_possible: true
 composer_version: "2"
-web_environment: []
+web_environment:
+  # All these are needed to satisfy DPL cms
+  - BNF_GRAPHQL_CONSUMER_SECRET=this_is_not_a_real_secret
+  - GO_GRAPHQL_CONSUMER_SECRET=this_is_not_a_real_secret
+  - BNF_GRAPHQL_CONSUMER_USER_PASSWORD=this_is_not_a_real_password
+  - NEXT_PUBLIC_GO_GRAPHQL_CONSUMER_USER_PASSWORD=this_is_not_a_real_password
+  - MOBILE_GRAPHQL_CONSUMER_SECRET=this_is_not_a_real_secret
+  - MOBILE_GRAPHQL_CONSUMER_USER_PASSWORD=this_is_not_a_real_password
+
+  - GO_DOMAIN=${DDEV_HOSTNAME}
+  - LAGOON_ROUTE=${DDEV_PRIMARY_URL}
+
 nodejs_version: "24"
 corepack_enable: true
+
+hooks:
+    post-start:
+        - exec: |
+            cat >> web/sites/default/settings.ddev.php <<'EOF'
+
+            // Added by DDEV post-start hook
+            $config['system.logging']['error_level'] = 'error';
+            $settings['config_sync_directory'] = '../dpl-web/cms/config/sync/';
+            EOF
 
 # Key features of DDEV's config.yaml:
 

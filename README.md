@@ -4,6 +4,9 @@
 
 Builds on ideas and experiences from <https://github.com/itk-dev/itk_pretix>.
 
+> [!TIP]
+> See [Development](./docs/Development.md) for details on the development setup.
+
 ## Installation
 
 <https://www.drupal.org/project/dpl_pretix>

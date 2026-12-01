@@ -3,6 +3,39 @@
 version: "3"
 
 tasks:
+  default:
+    cmd: task --list-all
+    silent: true
+
+  ddev:
+    desc: "Run DDEV command"
+    cmd: ddev {{.TASK_ARGS}} {{.CLI_ARGS}}
+    internal: true
+
+  ddev:start:
+    desc: Start DDEV Drupal Contrib setup (https://github.com/ddev/ddev-drupal-contrib)
+    cmds:
+      # We want a clean slate
+      - rm -f composer.lock
+      - ddev start
+      - ddev poser --no-interaction --no-cooldown
+      - ddev symlink-project
+
+  ddev:update:
+    desc: Update DDEV Drupal Contrib setup (https://github.com/ddev/ddev-drupal-contrib#update)
+    cmds:
+      - ddev add-on get ddev/ddev-drupal-contrib
+      - ddev restart
+
+  drupal:site-install:
+    desc: Install DPL CMS and enable dpl_pretix module
+    vars:
+      DPL_CMS_MAIL: itkdev@mkb.aarhus.dk
+    cmds:
+      # Some email validation complains if we use admin@example.com as emails (the default values).
+      - ddev drush --yes site:install --existing-config --account-mail {{.DPL_CMS_MAIL}} --site-mail {{.DPL_CMS_MAIL}}
+      - ddev drush --yes pm:install dpl_pretix
+
   coding-standards:markdown:apply:
     desc: Apply Markdown coding standards
     cmds:

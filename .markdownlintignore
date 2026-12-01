@@ -12,6 +12,10 @@ web/*.md
 web/core/
 web/libraries/
 web/*/contrib/
+
+/dpl-web/
+
 # DDEV stuff
 /web/
 /recipes/
+/drush/
