@@ -34,6 +34,8 @@ tasks:
     cmds:
       # Some email validation complains if we use admin@example.com as emails (the default values).
       - ddev drush --yes site:install --existing-config --account-mail {{.DPL_CMS_MAIL}} --site-mail {{.DPL_CMS_MAIL}}
+      # Purge the purge
+      - ddev drush --yes pm:uninstall purge dpl_lagoon
       - ddev drush --yes pm:install dpl_pretix
 
   coding-standards:markdown:apply:
