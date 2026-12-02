@@ -8,11 +8,7 @@
         "danskernesdigitalebibliotek/dpl-cms": "*"
     },
     "require-dev": {
-        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-        "drupal/coder": "^8.3",
-        "ergebnis/composer-normalize": "^2.42",
-        "mglaman/phpstan-drupal": "^1.2",
-        "phpstan/extension-installer": "^1.4"
+        "ergebnis/composer-normalize": "^2.42"
     },
     "repositories": [
         {
