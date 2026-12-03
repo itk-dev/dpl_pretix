@@ -1,0 +1,24 @@
+diff --git a/src/Pretix/ApiClient/Collections/EntityCollection.php b/src/Pretix/ApiClient/Collections/EntityCollection.php
+index 7284ea8..d5a4306 100644
+--- a/src/Pretix/ApiClient/Collections/EntityCollection.php
++++ b/src/Pretix/ApiClient/Collections/EntityCollection.php
+@@ -7,7 +7,7 @@
+ 
+ class EntityCollection extends ArrayCollection implements EntityCollectionInterface
+ {
+-    public function toArray(bool $recursive = true)
++    public function toArray(bool $recursive = true): array
+     {
+         $elements = parent::toArray();
+ 
+diff --git a/src/Pretix/ApiClient/Collections/EntityCollectionInterface.php b/src/Pretix/ApiClient/Collections/EntityCollectionInterface.php
+index 64a1538..831ceb8 100644
+--- a/src/Pretix/ApiClient/Collections/EntityCollectionInterface.php
++++ b/src/Pretix/ApiClient/Collections/EntityCollectionInterface.php
+@@ -13,5 +13,5 @@ interface EntityCollectionInterface extends Collection
+      *
+      * @psalm-return array<TKey,T>
+      */
+-    public function toArray(bool $recursive = true);
++    public function toArray(bool $recursive = true): array;
+ }
