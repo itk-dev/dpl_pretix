@@ -5,3 +5,11 @@ vendor
 dpl_pretix-*.tar.gz
 checksum.txt
 *.mo
+
+# DDEV stuff
+/web/
+/recipes/
+/.gitattributes
+
+# What is this (https://github.com/amazeeio/drupal-integrations)?!
+drush/drupal_integrations

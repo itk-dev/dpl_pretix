@@ -1,0 +1,4 @@
+[submodule "dpl-web"]
+	path = dpl-web
+	url = https://github.com/danskernesdigitalebibliotek/dpl-web
+    branch = main
